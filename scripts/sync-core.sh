@@ -32,7 +32,7 @@ if [[ -n "$SERVER_DIR" && -d "$SERVER_DIR/docs/screenshots" ]]; then
 fi
 
 # App icons as shipped with the app.
-for icon in ondura mail text sheets slides pdf notes planner diagram forms; do
+for icon in ondura mail text sheets slides pdf notes planner diagram forms meet sites drive; do
   cp "$CORE_DIR/apps/ondura/public/$icon.svg" "$brand/$icon.svg"
 done
 
