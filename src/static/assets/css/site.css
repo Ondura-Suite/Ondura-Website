@@ -28,6 +28,9 @@
   --planner: #0f6f6b;
   --diagram: #4f52a6;
   --forms: #a86d12;
+  --meet: #5b4fc4;
+  --sites: #0e7a6f;
+  --drive: #2f6fd0;
 
   --radius-window: 14px;
   --radius-control: 8px;
@@ -667,3 +670,43 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .btn--outline { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); min-width: 0; }
 .btn--outline:hover { background: rgb(255 255 255 / 0.08); color: var(--white); }
 @media (max-width: 480px) { .downloads__btns { justify-content: stretch; } .downloads__btns .btn { flex: 1; } }
+
+/* Working together */
+.extra--meet { --extra-shadow: rgb(91 79 196 / 0.35); }
+.extra--sites { --extra-shadow: rgb(14 122 111 / 0.35); }
+#together .wide { margin-top: clamp(32px, 5vw, 48px); }
+.drive {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  margin-top: clamp(48px, 7vw, 80px);
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 16px;
+  background: var(--mist);
+}
+.drive__text .extra__head { margin-top: 0; }
+.drive__text p { margin-top: 12px; color: var(--ink-soft); max-width: 38rem; }
+.drive__shot { border-radius: 12px; box-shadow: 0 0 0 1px rgb(20 27 61 / 0.08), 0 18px 36px -20px rgb(47 111 208 / 0.4); justify-self: center; }
+@media (max-width: 760px) { .drive { grid-template-columns: 1fr; } .drive__shot { max-width: 260px; } }
+
+/* Install commands */
+.cmd {
+  margin: 12px 18px 18px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.3);
+  color: #e8ecfb;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+}
+.first-run .cmd code { background: none; padding: 0; margin: 0; display: inline; font-size: inherit; word-break: normal; }
+.first-run + .first-run { margin-top: 10px; }
+.apt { margin-top: 14px; }
+.apt summary { cursor: pointer; font-weight: 560; color: var(--brand-deep); font-size: 0.9375rem; }
+.cmd--light { margin: 10px 0 0; background: #141b3d; }
+#server .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#server .wide + .pair, #server .wrap > .wide { margin-top: clamp(40px, 6vw, 64px); }
+#server .pair img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
