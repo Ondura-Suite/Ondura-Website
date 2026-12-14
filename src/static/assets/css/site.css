@@ -10,27 +10,31 @@
 }
 
 :root {
-  /* Taken from the app icons (apps/ondura/public/*.svg in Ondura-Core). */
+  /* Taken from the app icons (apps/ondura/public/*.svg in Ondura-Core):
+     each app colour sits between the two stops of its symbol's gradient,
+     --brand-top/--brand-deep are the Ondura logo's own stops. */
   --ink: #141b3d;
   --ink-soft: #4b5274;
-  --brand: #3f5bcb;
-  --brand-deep: #304bb4;
+  --brand: #3958d4;
+  --brand-top: #667fe3;
+  --brand-deep: #2647cd;
+  --brand-tile: #ebeffb;
   --mist: #f3f5fa;
   --line: #e1e5f0;
   --white: #ffffff;
   --night: #172457;
 
-  --text: #2f57c6;
-  --sheets: #0f723c;
-  --slides: #b4391a;
-  --pdf: #a1283e;
-  --notes: #7a2ba3;
-  --planner: #0f6f6b;
-  --diagram: #4f52a6;
-  --forms: #a86d12;
-  --meet: #5b4fc4;
-  --sites: #0e7a6f;
-  --drive: #2f6fd0;
+  --text: #325cc6;
+  --sheets: #0f733c;
+  --slides: #b73e1f;
+  --pdf: #b4374d;
+  --notes: #7118a2;
+  --planner: #0a716d;
+  --diagram: #5154a6;
+  --forms: #a1670c;
+  --meet: #5458c5;
+  --sites: #037a7e;
+  --drive: #0e67b4;
 
   --radius-window: 14px;
   --radius-control: 8px;
@@ -129,7 +133,7 @@ p { margin: 0; }
 .nav a:hover { color: var(--ink); background: var(--mist); }
 .nav .nav__cta {
   color: var(--white);
-  background: var(--brand);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--brand-top) 55%, var(--brand)), var(--brand-deep));
   margin-left: 8px;
 }
 .nav .nav__cta:hover { background: var(--brand-deep); color: var(--white); }
@@ -160,7 +164,7 @@ p { margin: 0; }
 .lang a[aria-current="true"] {
   color: var(--ink);
   background: var(--white);
-  box-shadow: 0 1px 2px rgb(20 27 61 / 0.12), 0 0 0 1px rgb(63 91 203 / 0.16);
+  box-shadow: 0 1px 2px rgb(20 27 61 / 0.12), 0 0 0 1px rgb(38 71 205 / 0.16);
 }
 
 /* ---------- Buttons ---------- */
@@ -177,12 +181,17 @@ p { margin: 0; }
   text-decoration: none;
   white-space: nowrap;
 }
-.btn--primary { background: var(--brand); color: var(--white); box-shadow: 0 6px 18px -8px rgb(63 91 203 / 0.8); }
+/* Same soft top-to-bottom gradient as the symbols in the app icons. */
+.btn--primary {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--brand-top) 55%, var(--brand)), var(--brand-deep));
+  color: var(--white);
+  box-shadow: 0 6px 18px -8px rgb(38 71 205 / 0.8);
+}
 .btn--primary:hover { background: var(--brand-deep); color: var(--white); }
 .btn--ghost { color: var(--ink); background: rgb(255 255 255 / 0.7); border: 1px solid var(--line); }
 .btn--ghost:hover { color: var(--ink); background: var(--white); border-color: #c8cfe6; }
 .btn--light { background: var(--white); color: var(--night); min-width: 13rem; }
-.btn--light:hover { background: #e6ebfb; color: var(--night); }
+.btn--light:hover { background: var(--brand-tile); color: var(--night); }
 
 /* ---------- Hero ---------- */
 
@@ -262,11 +271,11 @@ p { margin: 0; }
   cursor: pointer;
   white-space: nowrap;
 }
-.tour__tabs button:hover { color: var(--ink); background: rgb(63 91 203 / 0.07); }
+.tour__tabs button:hover { color: var(--ink); background: rgb(38 71 205 / 0.07); }
 .tour__tabs button[aria-selected="true"] {
   color: var(--ink);
   background: var(--white);
-  box-shadow: 0 1px 3px rgb(20 27 61 / 0.12), 0 0 0 1px rgb(63 91 203 / 0.18);
+  box-shadow: 0 1px 3px rgb(20 27 61 / 0.12), 0 0 0 1px rgb(38 71 205 / 0.18);
 }
 .tour__tabs img { width: 20px; height: 20px; }
 
@@ -412,7 +421,7 @@ h3 { font-size: 1.125rem; font-weight: 620; letter-spacing: -0.005em; }
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--app-color);
-  background: color-mix(in srgb, var(--app-color) 9%, white);
+  background: color-mix(in srgb, var(--app-color) 10%, white);
   padding: 2px 9px;
   border-radius: 999px;
 }
@@ -469,7 +478,7 @@ h3 { font-size: 1.125rem; font-weight: 620; letter-spacing: -0.005em; }
   gap: clamp(40px, 6vw, 96px);
   align-items: start;
 }
-.download__head h2 { color: var(--white); }
+.download__head h2 { color: var(--white); margin-top: 20px; }
 .download__version { margin-top: 14px; color: #b6c0e6; font-size: 1.125rem; }
 
 .downloads { list-style: none; margin: 36px 0 0; padding: 0; }
@@ -517,12 +526,11 @@ h3 { font-size: 1.125rem; font-weight: 620; letter-spacing: -0.005em; }
   display: grid;
   place-items: center;
   width: 36px; height: 36px;
-  border-radius: 50%;
-  background: var(--mist);
+  border-radius: 10px; /* the app icons' tile corner, scaled down */
+  background: var(--brand-tile);
   color: var(--brand-deep);
   font-weight: 650;
   margin-bottom: 16px;
-  box-shadow: inset 0 0 0 1px var(--line);
 }
 .steps p { margin-top: 8px; color: var(--ink-soft); }
 @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
