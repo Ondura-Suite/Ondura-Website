@@ -35,6 +35,7 @@ jobs:
           sparse-checkout: |
             docs/screenshots
             apps/ondura/public
+            apps/ondura/branding
 
       - name: Check out Ondura-Server
         uses: actions/checkout@v5
