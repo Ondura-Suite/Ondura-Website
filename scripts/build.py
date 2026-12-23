@@ -13,6 +13,7 @@ Other placeholders:
     {{alt_href}}      the current page in the other language
     {{url:lang}}      absolute URL of the current page in a language
     {{lang_switch}}   the DE/EN switcher
+    {{script_hashes}} the scripts written into the page, for its content policy
 
 English is the default and lives at the root, German under /de/.
 Only the standard library is used, so the build runs anywhere.
@@ -20,6 +21,8 @@ Only the standard library is used, so the build runs anywhere.
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import os
 import re
 import shutil
@@ -43,6 +46,7 @@ LANG_BLOCK = re.compile(r"\{\{de\}\}(.*?)\{\{en\}\}(.*?)\{\{/\}\}", re.S)
 INCLUDE = re.compile(r"\{\{>\s*([\w-]+)\s*\}\}")
 HREF = re.compile(r"\{\{href:([\w-]+)\}\}")
 URL = re.compile(r"\{\{url:(de|en)\}\}")
+INLINE_SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
 
 
 def rel_link(from_path: str, to_path: str) -> str:
@@ -72,6 +76,12 @@ def lang_switch(page: str, lang: str) -> str:
     return f'<div class="lang" role="group" aria-label="{aria}">' + "".join(items) + "</div>"
 
 
+def script_hashes(text: str) -> str:
+    """The page's own scripts as its content policy names them; no other text in it may run."""
+    digests = (hashlib.sha256(script.encode("utf-8")).digest() for script in INLINE_SCRIPT.findall(text))
+    return " ".join(f"'sha256-{base64.b64encode(digest).decode('ascii')}'" for digest in digests)
+
+
 def render(page: str, lang: str) -> str:
     text = (SRC / "pages" / f"{page}.html").read_text(encoding="utf-8")
 
@@ -96,6 +106,7 @@ def render(page: str, lang: str) -> str:
     text = text.replace("{{lang_switch}}", lang_switch(page, lang))
     text = HREF.sub(lambda m: rel_link(here, PAGES[m.group(1)][lang]), text)
     text = URL.sub(lambda m: absolute_url(PAGES[page][m.group(1)]), text)
+    text = text.replace("{{script_hashes}}", script_hashes(text))
 
     leftover = re.findall(r"\{\{[^}]*\}\}", text)
     if leftover:

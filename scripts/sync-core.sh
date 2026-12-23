@@ -51,9 +51,17 @@ fi
 # write_release <owner/repo> <output file>
 write_release() {
   local releases
-  releases="$(curl -fsSL "${auth[@]}" \
+  if ! releases="$(curl -fsSL --retry 3 "${auth[@]}" \
     -H "Accept: application/vnd.github+json" \
-    "https://api.github.com/repos/$1/releases?per_page=20" || echo '[]')"
+    "https://api.github.com/repos/$1/releases?per_page=20")"; then
+    # While deploying, the published site stays as it is rather than telling
+    # visitors that there is no version. A local preview does without.
+    if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+      echo "No answer about the releases of $1" >&2
+      return 1
+    fi
+    releases='[]'
+  fi
   echo "$releases" | jq '
     [ .[] | select(.draft | not) ] | first //
     null |
