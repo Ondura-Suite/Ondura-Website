@@ -29,6 +29,7 @@ Screenshots, app icons and release information are **not** stored in this reposi
 | Screenshots | `docs/screenshots/*.png` | `site/assets/screens/` |
 | App icons | `apps/ondura/public/{ondura,mail,text,sheets,slides,pdf,notes,planner,diagram,forms,meet,sites,drive}.svg` | `site/assets/brand/` |
 | Dark app icons | the same names in `apps/ondura/public/dark/` | `site/assets/brand/dark/` |
+| Logo with the name | `apps/ondura/branding/wordmark.svg` | `site/assets/brand/` |
 | Latest release (version, date, download links) | GitHub Releases API | `site/release.json` |
 | Ondura Server screenshots | `docs/screenshots/*.png` in [Ondura-Server](https://github.com/Ondura-Suite/Ondura-Server) | `site/assets/screens/server/` |
 | Latest Ondura Server release (package links) | Releases of Ondura-Server | `site/release-server.json` |

@@ -31,13 +31,14 @@ if [[ -n "$SERVER_DIR" && -d "$SERVER_DIR/docs/screenshots" ]]; then
   cp "$SERVER_DIR"/docs/screenshots/*.png "$screens/server"/
 fi
 
-# App icons as shipped with the app, plus their dark-theme variants
-# (dark tile, brighter symbol) for dark backgrounds and dark browser tabs.
+# App icons as shipped with the app, plus their variants for dark backgrounds
+# and dark browser tabs, and the logo with the name beside it.
 mkdir -p "$brand/dark"
 for icon in ondura mail text sheets slides pdf notes planner diagram forms meet sites drive; do
   cp "$CORE_DIR/apps/ondura/public/$icon.svg" "$brand/$icon.svg"
   cp "$CORE_DIR/apps/ondura/public/dark/$icon.svg" "$brand/dark/$icon.svg"
 done
+cp "$CORE_DIR/apps/ondura/branding/wordmark.svg" "$brand/wordmark.svg"
 
 # Latest published release (pre-releases included, drafts excluded),
 # reduced to the fields the page needs. Written as release.json so

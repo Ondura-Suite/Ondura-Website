@@ -10,31 +10,31 @@
 }
 
 :root {
-  /* Taken from the app icons (apps/ondura/public/*.svg in Ondura-Core):
-     each app colour sits between the two stops of its symbol's gradient,
-     --brand-top/--brand-deep are the Ondura logo's own stops. */
+  /* Taken from the app icons (RAMPS in scripts/logos.py of Ondura-Core): the
+     brand colours lie on the ramp of the Ondura logo, each app colour on that
+     of its icon, deep enough for text on white. */
   --ink: #141b3d;
   --ink-soft: #4b5274;
-  --brand: #3958d4;
-  --brand-top: #667fe3;
+  --brand: #2d5ce2;
+  --brand-top: #2c78f2;
   --brand-deep: #2647cd;
-  --brand-tile: #ebeffb;
+  --brand-tile: #e9f0fe;
   --mist: #f3f5fa;
   --line: #e1e5f0;
   --white: #ffffff;
   --night: #172457;
 
-  --text: #325cc6;
-  --sheets: #0f733c;
-  --slides: #b73e1f;
-  --pdf: #b4374d;
-  --notes: #7118a2;
-  --planner: #0a716d;
-  --diagram: #5154a6;
-  --forms: #a1670c;
-  --meet: #5458c5;
-  --sites: #037a7e;
-  --drive: #0e67b4;
+  --text: #2e64ea;
+  --sheets: #007f4d;
+  --slides: #d12e12;
+  --pdf: #d61e3d;
+  --notes: #a63bd4;
+  --planner: #007d77;
+  --diagram: #5e61d2;
+  --forms: #ad5501;
+  --meet: #824aec;
+  --sites: #00798d;
+  --drive: #0072b8;
 
   --radius-window: 14px;
   --radius-control: 8px;
@@ -109,15 +109,14 @@ p { margin: 0; }
   min-height: 64px;
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 650;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
+.brand { display: block; flex-shrink: 0; }
+@media (max-width: 420px) {
+  .top__row { gap: 12px; }
+  .brand img { width: 100px; height: 26px; }
+}
+/* Room for the logo without the name. */
+@media (max-width: 388px) {
+  .brand img { width: 30px; height: 30px; object-fit: cover; object-position: 0 0; }
 }
 
 .top__end { display: flex; align-items: center; gap: 12px; }
@@ -181,7 +180,6 @@ p { margin: 0; }
   text-decoration: none;
   white-space: nowrap;
 }
-/* Same soft top-to-bottom gradient as the symbols in the app icons. */
 .btn--primary {
   background: linear-gradient(to bottom, color-mix(in srgb, var(--brand-top) 55%, var(--brand)), var(--brand-deep));
   color: var(--white);
@@ -202,7 +200,7 @@ p { margin: 0; }
   padding-top: clamp(40px, 7vw, 88px);
   padding-bottom: clamp(48px, 7vw, 96px);
   background:
-    radial-gradient(70% 50% at 85% 70%, rgb(90 117 225 / 0.16), transparent 70%),
+    radial-gradient(70% 50% at 85% 70%, rgb(64 140 250 / 0.16), transparent 70%),
     linear-gradient(180deg, #eef1f8 0%, #f6f7fb 55%, var(--white) 100%);
   overflow: hidden;
 }
@@ -526,7 +524,7 @@ h3 { font-size: 1.125rem; font-weight: 620; letter-spacing: -0.005em; }
   display: grid;
   place-items: center;
   width: 36px; height: 36px;
-  border-radius: 10px; /* the app icons' tile corner, scaled down */
+  border-radius: 10px;
   background: var(--brand-tile);
   color: var(--brand-deep);
   font-weight: 650;
