@@ -12,6 +12,7 @@ Other placeholders:
     {{href:page}}     link to another page in the current language
     {{alt_href}}      the current page in the other language
     {{url:lang}}      absolute URL of the current page in a language
+    {{icon:name 56}}  an app icon at that size, with its variant for dark mode
     {{lang_switch}}   the DE/EN switcher
     {{script_hashes}} the scripts written into the page, for its content policy
 
@@ -46,6 +47,7 @@ LANG_BLOCK = re.compile(r"\{\{de\}\}(.*?)\{\{en\}\}(.*?)\{\{/\}\}", re.S)
 INCLUDE = re.compile(r"\{\{>\s*([\w-]+)\s*\}\}")
 HREF = re.compile(r"\{\{href:([\w-]+)\}\}")
 URL = re.compile(r"\{\{url:(de|en)\}\}")
+ICON = re.compile(r"\{\{icon:(\w+) (\d+)\}\}")
 INLINE_SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
 
 
@@ -76,6 +78,14 @@ def lang_switch(page: str, lang: str) -> str:
     return f'<div class="lang" role="group" aria-label="{aria}">' + "".join(items) + "</div>"
 
 
+def icon(name: str, size: str) -> str:
+    return (
+        '<picture><source media="(prefers-color-scheme: dark)" srcset="{{base}}assets/brand/dark/'
+        f'{name}.svg"><img class="app-icon" src="{{{{base}}}}assets/brand/{name}.svg" alt="" '
+        f'width="{size}" height="{size}"></picture>'
+    )
+
+
 def script_hashes(text: str) -> str:
     """The page's own scripts as its content policy names them; no other text in it may run."""
     digests = (hashlib.sha256(script.encode("utf-8")).digest() for script in INLINE_SCRIPT.findall(text))
@@ -100,6 +110,7 @@ def render(page: str, lang: str) -> str:
     here = PAGES[page][lang]
     other = "de" if lang == "en" else "en"
     depth = here.count("/")
+    text = ICON.sub(lambda m: icon(m.group(1), m.group(2)), text)
     text = text.replace("{{lang}}", lang)
     text = text.replace("{{base}}", "../" * depth)
     text = text.replace("{{alt_href}}", rel_link(here, PAGES[page][other]))

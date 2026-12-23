@@ -48,6 +48,7 @@
     const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
     const img = root.querySelector(".tour__img");
     const caption = root.querySelector(".tour__caption");
+    const hero = root.closest("[data-tone]");
     if (!tabs.length || !img) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -63,6 +64,8 @@
         t.tabIndex = on ? 0 : -1;
       });
       if (focus) tab.focus();
+      // The ground behind the page takes the colour of the app, as in its window.
+      if (hero) hero.dataset.tone = tab.dataset.tone;
       tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
 
       const src = `${BASE}assets/screens/${tab.dataset.shot}.png`;

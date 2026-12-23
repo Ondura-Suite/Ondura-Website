@@ -38,7 +38,10 @@ for icon in ondura mail text sheets slides pdf notes planner diagram forms meet 
   cp "$CORE_DIR/apps/ondura/public/$icon.svg" "$brand/$icon.svg"
   cp "$CORE_DIR/apps/ondura/public/dark/$icon.svg" "$brand/dark/$icon.svg"
 done
+cp "$CORE_DIR/apps/ondura/public/symbols/calendar.svg" "$brand/calendar.svg"
+cp "$CORE_DIR/apps/ondura/public/symbols/dark/calendar.svg" "$brand/dark/calendar.svg"
 cp "$CORE_DIR/apps/ondura/branding/wordmark.svg" "$brand/wordmark.svg"
+cp "$CORE_DIR/apps/ondura/branding/wordmark-dark.svg" "$brand/dark/wordmark.svg"
 
 # Latest published release (pre-releases included, drafts excluded),
 # reduced to the fields the page needs. Written as release.json so

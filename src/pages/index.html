@@ -25,9 +25,9 @@
 {{> header}}
 
   <main id="content">
-    <section class="hero">
+    <section class="hero" data-tone="mail">
       <div class="wrap">
-        <div class="hero__text">
+        <div class="hero__text" data-tone="ondura">
           <h1>{{de}}Die Office-Suite für Windows, macOS und&nbsp;Linux.{{en}}The office suite for Windows, macOS and&nbsp;Linux.{{/}}</h1>
           <p class="hero__lede">{{de}}Ondura ist ein komplettes Office für Ihren Rechner: E-Mail mit Kalender, Kontakten und Aufgaben, dazu Text, Tabellen und Präsentation. Für PDFs, Notizen, Pläne, Diagramme und Umfragen gibt es jeweils eine eigene App, und zum Chatten, Telefonieren und gemeinsamen Arbeiten Meet, Sites und Drive. Dokumente im .docx-, .xlsx- und .pptx-Format öffnen Sie einfach, OpenDocument-Dateien auch. Mit Ondura Server betreiben Sie Mail, Dateien und alles für die Zusammenarbeit auf Ihrer eigenen Domain. Ondura ist kostenlos, und der Quellcode ist offen.{{en}}Ondura is a complete office suite for your computer: e-mail with calendar, contacts and tasks, plus Text, Sheets and Slides. PDFs, notes, plans, diagrams and surveys each get an app of their own, and Meet, Sites and Drive are there for chatting, calling and working together. .docx, .xlsx and .pptx files just open, and so do OpenDocument files. With Ondura Server you run mail, files and everything for working together on your own domain. Ondura is free, and its source code is open.{{/}}</p>
           <div class="hero__actions">
@@ -39,37 +39,35 @@
         <div class="tour" data-tour>
           <div class="tour__bar">
             <div class="tour__tabs" role="tablist" aria-label="{{de}}Ondura ansehen{{en}}Take a look at Ondura{{/}}">
-              <button role="tab" aria-selected="true" data-shot="mail-light" data-caption="{{de}}Alle Postfächer in einem Fenster.{{en}}All your mailboxes in one window.{{/}}">
-                <img src="{{base}}assets/brand/mail.svg" alt="" width="20" height="20">{{de}}E-Mail{{en}}Mail{{/}}
+              <button role="tab" aria-selected="true" data-tone="mail" data-shot="mail-light" data-caption="{{de}}Alle Postfächer in einem Fenster.{{en}}All your mailboxes in one window.{{/}}">
+                {{icon:mail 44}}{{de}}E-Mail{{en}}Mail{{/}}
               </button>
-              <button role="tab" aria-selected="false" tabindex="-1" data-shot="calendar" data-caption="{{de}}Der Kalender, gleich neben Ihren Mails.{{en}}Your calendar, right next to your mail.{{/}}">
-                <img src="{{base}}assets/brand/mail.svg" alt="" width="20" height="20">{{de}}Kalender{{en}}Calendar{{/}}
+              <button role="tab" aria-selected="false" tabindex="-1" data-tone="calendar" data-shot="calendar" data-caption="{{de}}Der Kalender, gleich neben Ihren Mails.{{en}}Your calendar, right next to your mail.{{/}}">
+                {{icon:calendar 44}}{{de}}Kalender{{en}}Calendar{{/}}
               </button>
-              <span class="tour__sep" aria-hidden="true"></span>
-              <button role="tab" aria-selected="false" tabindex="-1" data-shot="text" data-caption="{{de}}Ondura Text, für Briefe, Berichte und alles dazwischen.{{en}}Ondura Text, for letters, reports and everything in between.{{/}}">
-                <img src="{{base}}assets/brand/text.svg" alt="" width="20" height="20">Text
+              <button role="tab" aria-selected="false" tabindex="-1" data-tone="text" data-shot="text" data-caption="{{de}}Ondura Text, für Briefe, Berichte und alles dazwischen.{{en}}Ondura Text, for letters, reports and everything in between.{{/}}">
+                {{icon:text 44}}Text
               </button>
-              <button role="tab" aria-selected="false" tabindex="-1" data-shot="sheets" data-caption="{{de}}Ondura Tabellen, vom Haushaltsbuch bis zur Auswertung.{{en}}Ondura Sheets, from a household budget to a full analysis.{{/}}">
-                <img src="{{base}}assets/brand/sheets.svg" alt="" width="20" height="20">{{de}}Tabellen{{en}}Sheets{{/}}
+              <button role="tab" aria-selected="false" tabindex="-1" data-tone="sheets" data-shot="sheets" data-caption="{{de}}Ondura Tabellen, vom Haushaltsbuch bis zur Auswertung.{{en}}Ondura Sheets, from a household budget to a full analysis.{{/}}">
+                {{icon:sheets 44}}{{de}}Tabellen{{en}}Sheets{{/}}
               </button>
-              <button role="tab" aria-selected="false" tabindex="-1" data-shot="slides" data-caption="{{de}}Ondura Präsentation, für den nächsten Vortrag.{{en}}Ondura Slides, for your next talk.{{/}}">
-                <img src="{{base}}assets/brand/slides.svg" alt="" width="20" height="20">{{de}}Präsentation{{en}}Slides{{/}}
+              <button role="tab" aria-selected="false" tabindex="-1" data-tone="slides" data-shot="slides" data-caption="{{de}}Ondura Präsentation, für den nächsten Vortrag.{{en}}Ondura Slides, for your next talk.{{/}}">
+                {{icon:slides 44}}{{de}}Präsentation{{en}}Slides{{/}}
               </button>
-              <button role="tab" aria-selected="false" tabindex="-1" data-shot="pdf" data-caption="{{de}}Ondura PDF, zum Lesen, Ausfüllen und Unterschreiben.{{en}}Ondura PDF, for reading, filling in and signing.{{/}}">
-                <img src="{{base}}assets/brand/pdf.svg" alt="" width="20" height="20">PDF
+              <button role="tab" aria-selected="false" tabindex="-1" data-tone="pdf" data-shot="pdf" data-caption="{{de}}Ondura PDF, zum Lesen, Ausfüllen und Unterschreiben.{{en}}Ondura PDF, for reading, filling in and signing.{{/}}">
+                {{icon:pdf 44}}PDF
               </button>
-              <span class="tour__sep" aria-hidden="true"></span>
-              <button role="tab" aria-selected="false" tabindex="-1" data-shot="notes" data-caption="{{de}}Ondura Notizen, für Gedanken, Protokolle und To-dos.{{en}}Ondura Notes, for ideas, minutes and to-dos.{{/}}">
-                <img src="{{base}}assets/brand/notes.svg" alt="" width="20" height="20">{{de}}Notizen{{en}}Notes{{/}}
+              <button role="tab" aria-selected="false" tabindex="-1" data-tone="notes" data-shot="notes" data-caption="{{de}}Ondura Notizen, für Gedanken, Protokolle und To-dos.{{en}}Ondura Notes, for ideas, minutes and to-dos.{{/}}">
+                {{icon:notes 44}}{{de}}Notizen{{en}}Notes{{/}}
               </button>
-              <button role="tab" aria-selected="false" tabindex="-1" data-shot="planner" data-caption="{{de}}Ondura Planer, damit im Team jeder weiß, was ansteht.{{en}}Ondura Planner, so everyone on the team knows what's next.{{/}}">
-                <img src="{{base}}assets/brand/planner.svg" alt="" width="20" height="20">{{de}}Planer{{en}}Planner{{/}}
+              <button role="tab" aria-selected="false" tabindex="-1" data-tone="planner" data-shot="planner" data-caption="{{de}}Ondura Planer, damit im Team jeder weiß, was ansteht.{{en}}Ondura Planner, so everyone on the team knows what's next.{{/}}">
+                {{icon:planner 44}}{{de}}Planer{{en}}Planner{{/}}
               </button>
-              <button role="tab" aria-selected="false" tabindex="-1" data-shot="meet" data-caption="{{de}}Ondura Meet, für Chats, Anrufe und Besprechungen.{{en}}Ondura Meet, for chats, calls and meetings.{{/}}">
-                <img src="{{base}}assets/brand/meet.svg" alt="" width="20" height="20">Meet
+              <button role="tab" aria-selected="false" tabindex="-1" data-tone="meet" data-shot="meet" data-caption="{{de}}Ondura Meet, für Chats, Anrufe und Besprechungen.{{en}}Ondura Meet, for chats, calls and meetings.{{/}}">
+                {{icon:meet 44}}Meet
               </button>
-              <button role="tab" aria-selected="false" tabindex="-1" data-shot="sites" data-caption="{{de}}Ondura Sites, die gemeinsame Seite für jedes Team.{{en}}Ondura Sites, a shared home for every team.{{/}}">
-                <img src="{{base}}assets/brand/sites.svg" alt="" width="20" height="20">Sites
+              <button role="tab" aria-selected="false" tabindex="-1" data-tone="sites" data-shot="sites" data-caption="{{de}}Ondura Sites, die gemeinsame Seite für jedes Team.{{en}}Ondura Sites, a shared home for every team.{{/}}">
+                {{icon:sites 44}}Sites
               </button>
             </div>
           </div>
@@ -81,15 +79,15 @@
       </div>
     </section>
 
-    <section id="mail" class="section">
+    <section id="mail" class="section" data-tone="mail">
       <div class="wrap split">
         <div class="split__head">
-          <img class="app-icon" src="{{base}}assets/brand/mail.svg" alt="" width="56" height="56">
+          {{icon:mail 56}}
           <h2>Ondura Mail</h2>
           <p>{{de}}Mails, Termine, Kontakte und Aufgaben liegen zusammen in einem Fenster. Über die Leiste links wechseln Sie zwischen ihnen.{{en}}Mail, appointments, contacts and tasks live together in one window. You switch between them in the bar on the left.{{/}}</p>
           <p class="more"><a href="https://github.com/Ondura-Suite/Ondura-Core#ondura-mail">{{de}}Alle Funktionen im Überblick{{en}}See every feature{{/}}</a></p>
         </div>
-        <div class="split__body">
+        <div class="split__body pane">
           <div class="feature">
             <h3>{{de}}E-Mail{{en}}E-mail{{/}}</h3>
             <p>{{de}}Alle Postfächer stehen untereinander in einem Fenster, egal ob Microsoft&nbsp;365, Exchange oder ein ganz normales IMAP-Konto. Neue Mails sind nach wenigen Sekunden da. Ist das Netz mal weg, arbeiten Sie einfach weiter, und Ondura schickt alles los, sobald die Verbindung wieder steht.{{en}}All your mailboxes sit in one window, whether it's Microsoft&nbsp;365, Exchange or a plain IMAP account. New mail shows up within seconds. If the network drops, you just keep working, and Ondura sends everything once you're back online.{{/}}</p>
@@ -137,26 +135,26 @@
       </div>
     </section>
 
-    <section id="office" class="section section--mist">
+    <section id="office" class="section" data-tone="text">
       <div class="wrap">
         <h2 class="section__title">{{de}}Text, Tabellen, Präsentation{{en}}Text, Sheets, Slides{{/}}</h2>
         <p class="section__intro">{{de}}Die drei Office-Apps arbeiten direkt mit den gängigen Dateiformaten. Nichts wird umgewandelt: Ein Brief bleibt eine .docx-Datei, eine Tabelle eine .xlsx-Datei.{{en}}The three office apps work directly with the common file formats. Nothing gets converted: a letter stays a .docx file, a spreadsheet stays an .xlsx file.{{/}}</p>
 
         <div class="apps">
-          <article class="app app--text">
-            <img class="app-icon" src="{{base}}assets/brand/text.svg" alt="" width="48" height="48">
+          <article class="app pane" data-tone="text">
+            {{icon:text 48}}
             <h3>Ondura Text</h3>
             <p class="formats"><span>.docx</span><span>.odt</span></p>
             <p>{{de}}Für Briefe, Berichte und die Abschlussarbeit. Formatvorlagen, Inhaltsverzeichnis, Fußnoten und Literaturverzeichnis sind da, ebenso Kommentare und das Nachverfolgen von Änderungen. Die Rechtschreibprüfung kann Deutsch, Englisch und Französisch.{{en}}For letters, reports and your thesis. Styles, a table of contents, footnotes and a bibliography are all there, along with comments and tracked changes. The spell checker knows German, English and French.{{/}}</p>
           </article>
-          <article class="app app--sheets">
-            <img class="app-icon" src="{{base}}assets/brand/sheets.svg" alt="" width="48" height="48">
+          <article class="app pane" data-tone="sheets">
+            {{icon:sheets 48}}
             <h3>{{de}}Ondura Tabellen{{en}}Ondura Sheets{{/}}</h3>
             <p class="formats"><span>.xlsx</span><span>.ods</span></p>
             <p>{{de}}Vom Haushaltsbuch bis zur großen Auswertung. Rund 500 Funktionen, auch neuere wie LAMBDA, dazu Diagramme, Pivot-Tabellen und Datenschnitte. Daten aus CSV, JSON oder dem Web holen Sie direkt herein.{{en}}From a household budget to a big analysis. About 500 functions, including newer ones like LAMBDA, plus charts, pivot tables and slicers. You can pull in data from CSV, JSON or the web directly.{{/}}</p>
           </article>
-          <article class="app app--slides">
-            <img class="app-icon" src="{{base}}assets/brand/slides.svg" alt="" width="48" height="48">
+          <article class="app pane" data-tone="slides">
+            {{icon:slides 48}}
             <h3>{{de}}Ondura Präsentation{{en}}Ondura Slides{{/}}</h3>
             <p class="formats"><span>.pptx</span><span>.odp</span></p>
             <p>{{de}}Der Designer macht Vorschläge fürs Layout, Animationen und Morph-Übergänge bringen Bewegung rein. Beim Vortrag hilft die Referentenansicht, auf Wunsch mit Live-Untertiteln. Und vorher können Sie mit dem Referentencoach üben.{{en}}Designer suggests layouts, and animations and Morph transitions add movement. During your talk the presenter view helps out, with live captions if you want. And beforehand you can practise with Presenter Coach.{{/}}</p>
@@ -165,7 +163,7 @@
 
         <div class="common">
           <h3>{{de}}Was alle drei können{{en}}What all three can do{{/}}</h3>
-          <dl>
+          <dl class="pane">
             <div><dt>{{de}}Vorlagen zum Start{{en}}Templates to start with{{/}}</dt><dd>{{de}}Beim Öffnen sehen Sie Vorlagen wie Brief, Lebenslauf oder Rechnung und Ihre letzten Dateien.{{en}}When an app opens, you see templates like a letter, a CV or an invoice, along with your recent files.{{/}}</dd></div>
             <div><dt>{{de}}In der Cloud{{en}}In the cloud{{/}}</dt><dd>{{de}}Dateien von Ihrem Ondura Server, aus OneDrive oder SharePoint öffnen und speichern Sie direkt. Ondura speichert dort nebenbei automatisch, und frühere Fassungen bleiben erhalten.{{en}}Open and save files on your Ondura Server, in OneDrive or SharePoint directly. Ondura saves them automatically as you go, and earlier versions are kept.{{/}}</dd></div>
             <div><dt>{{de}}Nichts geht verloren{{en}}Nothing gets lost{{/}}</dt><dd>{{de}}Stürzt doch einmal etwas ab, holt Ondura Ihre Arbeit beim nächsten Start zurück.{{en}}If something does crash, Ondura brings your work back the next time it starts.{{/}}</dd></div>
@@ -194,15 +192,15 @@
       </div>
     </section>
 
-    <section id="pdf" class="section">
+    <section id="pdf" class="section" data-tone="pdf">
       <div class="wrap split">
         <div class="split__head">
-          <img class="app-icon" src="{{base}}assets/brand/pdf.svg" alt="" width="56" height="56">
+          {{icon:pdf 56}}
           <h2>Ondura PDF</h2>
           <p>{{de}}PDFs anschauen, ausfüllen, unterschreiben, ändern und vergleichen, ohne dafür ein weiteres Programm zu brauchen.{{en}}Read, fill in, sign, edit and compare PDFs, without needing another program for it.{{/}}</p>
           <p class="more"><a href="https://github.com/Ondura-Suite/Ondura-Core#ondura-pdf">{{de}}Alle Funktionen im Überblick{{en}}See every feature{{/}}</a></p>
         </div>
-        <div class="split__body">
+        <div class="split__body pane">
           <div class="feature">
             <h3>{{de}}Lesen und kommentieren{{en}}Read and comment{{/}}</h3>
             <p>{{de}}Mit Seitenvorschau, Suche und Zoom. Sie markieren Textstellen, schreiben Notizen dazu oder zeichnen frei, und Formulare füllen Sie direkt aus. Alles wird als ganz normale PDF-Anmerkung gespeichert, die auch jedes andere PDF-Programm anzeigt.{{en}}With page thumbnails, search and zoom. You can highlight text, add notes or draw freehand, and fill in forms right there. Everything is saved as ordinary PDF annotations that any other PDF reader shows too.{{/}}</p>
@@ -241,37 +239,37 @@
       </div>
     </section>
 
-    <section id="more" class="section section--mist">
+    <section id="more" class="section" data-tone="notes">
       <div class="wrap">
         <h2 class="section__title">{{de}}Notizen, Planer, Diagramme, Formulare{{en}}Notes, Planner, Diagrams, Forms{{/}}</h2>
         <p class="section__intro">{{de}}Vier Apps für alles, was neben Briefen und Tabellen sonst so anfällt. Sie kommen mit den Office-Apps automatisch mit. Für Formulare brauchen Sie ein Ondura-Konto.{{en}}Four apps for everything else that comes up besides letters and spreadsheets. They come along with the office apps automatically. Forms need an Ondura account.{{/}}</p>
 
         <div class="extras">
-          <article class="extra extra--notes">
+          <article class="extra pane" data-tone="notes">
             <img class="extra__shot" src="{{base}}assets/screens/notes.png" width="1440" height="900" loading="lazy" alt="{{de}}Ein Notizbuch in Ondura Notizen{{en}}A notebook in Ondura Notes{{/}}">
-            <div class="extra__head"><img class="app-icon" src="{{base}}assets/brand/notes.svg" alt="" width="40" height="40"><h3>{{de}}Ondura Notizen{{en}}Ondura Notes{{/}}</h3></div>
+            <div class="extra__head">{{icon:notes 40}}<h3>{{de}}Ondura Notizen{{en}}Ondura Notes{{/}}</h3></div>
             <p>{{de}}Notizbücher mit Abschnitten und Seiten, für Besprechungen, Ideen und alles, was man schnell festhalten will. To-dos zum Abhaken, Markierungen wie „wichtig“ oder „Idee“, Handschrift mit Stift und Textmarker und eine Suche über das ganze Notizbuch. Ihre Notizbücher liegen auf Ihrem Rechner, auf Ihrem Ondura Server, wo Sie sie mit anderen teilen, oder in OneNote.{{en}}Notebooks with sections and pages, for meetings, ideas and anything you want to jot down quickly. To-dos you can tick off, tags like "important" or "idea", handwriting with pen and highlighter, and search across the whole notebook. Your notebooks live on your computer, on your Ondura Server where you can share them with others, or in OneNote.{{/}}</p>
           </article>
-          <article class="extra extra--planner">
+          <article class="extra pane" data-tone="planner">
             <img class="extra__shot" src="{{base}}assets/screens/planner.png" width="1440" height="900" loading="lazy" alt="{{de}}Ein Plan mit Aufgabenkarten in Ondura Planer{{en}}A plan with task cards in Ondura Planner{{/}}">
-            <div class="extra__head"><img class="app-icon" src="{{base}}assets/brand/planner.svg" alt="" width="40" height="40"><h3>{{de}}Ondura Planer{{en}}Ondura Planner{{/}}</h3></div>
+            <div class="extra__head">{{icon:planner 40}}<h3>{{de}}Ondura Planer{{en}}Ondura Planner{{/}}</h3></div>
             <p>{{de}}Pläne mit Spalten und Aufgabenkarten, die Sie per Drag&nbsp;&amp;&nbsp;Drop verschieben. Jede Karte bekommt ein Fälligkeitsdatum, Zuständige und eine Checkliste. Wer lieber eine Liste, eine Zeitachse, einen Monatskalender oder Diagramme sieht, schaltet einfach um, und „Meine Aufgaben“ zeigt alles, was in irgendeinem Plan bei Ihnen liegt. Gespeichert wird auf Ihrem Rechner, auf Ihrem Ondura Server oder in Microsoft Planner.{{en}}Plans with columns and task cards you move around by drag&nbsp;&amp;&nbsp;drop. Each card gets a due date, assignees and a checklist. If you'd rather see a list, a timeline, a monthly calendar or charts, just switch views, and My tasks shows everything assigned to you in any plan. Plans are saved on your computer, on your Ondura Server or in Microsoft Planner.{{/}}</p>
           </article>
-          <article class="extra extra--diagram">
+          <article class="extra pane" data-tone="diagram">
             <img class="extra__shot" src="{{base}}assets/screens/diagram.png" width="1440" height="900" loading="lazy" alt="{{de}}Ein Flussdiagramm in Ondura Diagramme{{en}}A flowchart in Ondura Diagrams{{/}}">
-            <div class="extra__head"><img class="app-icon" src="{{base}}assets/brand/diagram.svg" alt="" width="40" height="40"><h3>{{de}}Ondura Diagramme{{en}}Ondura Diagrams{{/}}</h3></div>
+            <div class="extra__head">{{icon:diagram 40}}<h3>{{de}}Ondura Diagramme{{en}}Ondura Diagrams{{/}}</h3></div>
             <p>{{de}}Flussdiagramme, Organigramme und Netzwerkpläne. Formen ziehen Sie auf die Fläche und verbinden sie über die blauen Pfeile, die Linien wandern beim Verschieben mit. Gespeichert wird im draw.io-Format, so lassen sich die Diagramme auch in diagrams.net öffnen. Export als PDF, PNG oder SVG.{{en}}Flowcharts, org charts and network plans. Drag shapes onto the canvas and connect them with the blue arrows; the lines follow along when you move things. Diagrams are saved in draw.io format, so they open in diagrams.net too. Export as PDF, PNG or SVG.{{/}}</p>
           </article>
-          <article class="extra extra--forms">
+          <article class="extra pane" data-tone="forms">
             <img class="extra__shot" src="{{base}}assets/screens/forms-responses.png" width="1440" height="900" loading="lazy" alt="{{de}}Die Auswertung einer Umfrage in Ondura Formulare{{en}}Survey results in Ondura Forms{{/}}">
-            <div class="extra__head"><img class="app-icon" src="{{base}}assets/brand/forms.svg" alt="" width="40" height="40"><h3>{{de}}Ondura Formulare{{en}}Ondura Forms{{/}}</h3></div>
+            <div class="extra__head">{{icon:forms 40}}<h3>{{de}}Ondura Formulare{{en}}Ondura Forms{{/}}</h3></div>
             <p>{{de}}Umfragen, Anmeldungen, Abstimmungen und Quiz. Sie teilen einen Link, die Leute antworten im Browser, und die Antworten landen sofort auf Ihrem Ondura Server. Fragen können verzweigen, mit Sternen, Skalen, Rangfolgen oder Datei-Uploads arbeiten, und beim Quiz sieht jeder nach dem Absenden sein Ergebnis. Die Auswertung zeigt ein Diagramm pro Frage oder alles in Ondura Tabellen.{{en}}Surveys, sign-ups, polls and quizzes. Share a link, people answer in their browser, and the answers land on your Ondura Server right away. Questions can branch and use stars, scales, rankings or file uploads, and in a quiz everyone sees their result after sending. The results show a chart for each question, or everything in Ondura Sheets.{{/}}</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="together" class="section">
+    <section id="together" class="section" data-tone="meet">
       <div class="wrap">
         <h2 class="section__title">{{de}}Zusammen arbeiten{{en}}Working together{{/}}</h2>
         <p class="section__intro">{{de}}Mit einem Ondura-Konto, also einem Konto auf dem Ondura Server Ihrer Firma, Ihres Vereins oder Ihrem eigenen, melden Sie sich einmal an und haben überall alles beisammen: Ihr Postfach in Ondura Mail, Ihre Dateien in jeder App und Ihre Kollegen in Ondura Meet. Ohne Konto funktioniert Ondura ganz normal auf Ihrem Rechner.{{en}}With an Ondura account, meaning an account on the Ondura Server of your company, your club or your own, you sign in once and have everything together: your mailbox in Ondura Mail, your files in every app and your colleagues in Ondura Meet. Without an account, Ondura works on your computer as usual.{{/}}</p>
@@ -282,21 +280,21 @@
         </figure>
 
         <div class="extras">
-          <article class="extra extra--meet">
+          <article class="extra pane" data-tone="meet">
             <img class="extra__shot" src="{{base}}assets/screens/meet.png" width="1440" height="900" loading="lazy" alt="{{de}}Ein Kanal mit Unterhaltung in Ondura Meet{{en}}A channel with a thread in Ondura Meet{{/}}">
-            <div class="extra__head"><img class="app-icon" src="{{base}}assets/brand/meet.svg" alt="" width="40" height="40"><h3>Ondura Meet</h3></div>
+            <div class="extra__head">{{icon:meet 40}}<h3>Ondura Meet</h3></div>
             <p>{{de}}Chats zu zweit, in Gruppen und in den Kanälen Ihrer Sites, mit Dateien, Reaktionen und Umfragen. Anrufe mit Video, Bildschirm teilen, unscharfem Hintergrund, Live-Untertiteln und Whiteboard. Für Besprechungen schicken Sie einen Link, Gäste warten in der Lobby, bis jemand sie hereinlässt. Auch Webinare mit Anmeldung und Fragerunde sind möglich.{{en}}Chats one to one, in groups and in your sites' channels, with files, reactions and polls. Calls with video, screen sharing, background blur, live captions and a whiteboard. For meetings you send a link, and guests wait in the lobby until someone lets them in. Webinars with registration and a Q&amp;A work too.{{/}}</p>
           </article>
-          <article class="extra extra--sites">
+          <article class="extra pane" data-tone="sites">
             <img class="extra__shot" src="{{base}}assets/screens/sites.png" width="1440" height="900" loading="lazy" alt="{{de}}Die Startseite einer Team-Site in Ondura Sites{{en}}A team site's home page in Ondura Sites{{/}}">
-            <div class="extra__head"><img class="app-icon" src="{{base}}assets/brand/sites.svg" alt="" width="40" height="40"><h3>Ondura Sites</h3></div>
+            <div class="extra__head">{{icon:sites 40}}<h3>Ondura Sites</h3></div>
             <p>{{de}}Eine gemeinsame Seite für jedes Team, Projekt oder Ereignis: Neuigkeiten, Listen, Dokumente, ein Kalender und die Mitglieder an einem Ort. Dokumente öffnen sich in Text, Tabellen und Präsentation und werden direkt zurück auf den Server gespeichert, mit Versionen, Freigabe-Links und Papierkorb.{{en}}A shared page for every team, project or event: news, lists, documents, a calendar and the members in one place. Documents open in Text, Sheets and Slides and are saved straight back to the server, with versions, sharing links and a recycle bin.{{/}}</p>
           </article>
         </div>
 
-        <div class="drive">
+        <div class="drive pane" data-tone="drive">
           <div class="drive__text">
-            <div class="extra__head"><img class="app-icon" src="{{base}}assets/brand/drive.svg" alt="" width="40" height="40"><h3>Ondura Drive</h3></div>
+            <div class="extra__head">{{icon:drive 40}}<h3>Ondura Drive</h3></div>
             <p>{{de}}Ondura Drive hält einen Ordner auf Ihrem Rechner und Ihren Speicher auf dem Server gleich, in beide Richtungen und sobald sich etwas ändert. Desktop, Dokumente und Bilder werden mitgesichert und sind auf jedem Rechner dieselben, an dem Sie sich anmelden. Musik und Videos können Sie dazunehmen. Beim Synchronisieren sehen Sie jede Datei mit ihrer Größe und wie viel noch zu übertragen ist.{{en}}Ondura Drive keeps a folder on your computer and your storage on the server the same, both ways and as soon as something changes. Your Desktop, Documents and Pictures are backed up too and are the same on every computer you sign in on. Music and Videos can come along if you like. While syncing you see every file with its size and how much is left to transfer.{{/}}</p>
             <p>{{de}}Unter Windows laden sich Dateien erst, wenn Sie sie öffnen, und im Explorer sehen Sie bei jeder Datei, ob sie schon auf dem Rechner liegt. Teilen, den Link kopieren und frühere Fassungen finden Sie im Kontextmenü. Auch die Bibliotheken Ihrer Sites lassen sich so auf den Rechner holen.{{en}}On Windows, files only download when you open them, and Explorer shows for every file whether it's already on your computer. Sharing, copying the link and earlier versions are in the context menu. Your sites' libraries can be brought to your computer the same way.{{/}}</p>
           </div>
@@ -305,11 +303,11 @@
       </div>
     </section>
 
-    <section id="accounts" class="section section--mist">
+    <section id="accounts" class="section" data-tone="contacts">
       <div class="wrap">
         <h2 class="section__title">{{de}}Mit Ihren Konten{{en}}Works with your accounts{{/}}</h2>
         <p class="section__intro">{{de}}Bei Microsoft&nbsp;365 melden Sie sich ganz normal im Browser an. Kalender, Kontakte und Aufgaben gehen auch ohne Konto, dann bleiben sie einfach auf Ihrem Rechner.{{en}}With Microsoft&nbsp;365 you just sign in through your browser as usual. Calendars, contacts and tasks also work without any account; they simply stay on your computer.{{/}}</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="{{de}}Unterstützte Konten{{en}}Supported accounts{{/}}">
+        <div class="table-scroll pane" tabindex="0" role="region" aria-label="{{de}}Unterstützte Konten{{en}}Supported accounts{{/}}">
           <table class="accounts">
             <thead>
               <tr><th scope="col">{{de}}Konto{{en}}Account{{/}}</th><th scope="col">{{de}}E-Mail{{en}}E-mail{{/}}</th><th scope="col">{{de}}Kalender{{en}}Calendar{{/}}</th><th scope="col">{{de}}Kontakte{{en}}Contacts{{/}}</th><th scope="col">{{de}}Aufgaben{{en}}Tasks{{/}}</th></tr>
@@ -326,45 +324,45 @@
         </div>
         <p class="table-note">{{de}}Dokumente öffnen Sie von Ihrem Ondura Server, aus OneDrive, OneDrive for Business, SharePoint oder einfach von Ihrer Festplatte. Notizbücher synchronisiert Ondura mit OneNote, Pläne mit Microsoft Planner (Geschäfts- oder Schulkonto). Beides geht auch ganz ohne Konto.{{en}}Documents open from your Ondura Server, OneDrive, OneDrive for Business, SharePoint or simply from your own drive. Notebooks sync with OneNote, plans with Microsoft Planner (work or school accounts). Both also work without any account.{{/}}</p>
 
-        <div class="data-note">
+        <div class="data-note pane">
           <h3>{{de}}Wo Ihre Daten liegen{{en}}Where your data lives{{/}}</h3>
           <p>{{de}}Ondura speichert eine Kopie Ihrer Mails und Termine auf Ihrem Rechner. Deshalb ist es schnell und funktioniert auch offline. Passwörter landen im Schlüsselbund Ihres Systems und nicht in irgendeiner Datei. Ondura spricht mit Ihren eigenen Mail-, Kalender- und Cloud-Diensten und fragt bei GitHub nach, ob es ein Update gibt. Wenn Sie ein Konto hinzufügen, sucht es zur Domain Ihrer Adresse die Servereinstellungen heraus, auch bei Thunderbird und Cloudflare. Wetter, Grammatikprüfung und Übersetzung fragen ihre Dienste erst, wenn Sie sie benutzen. Die ganze Liste steht in der <a href="https://github.com/Ondura-Suite/Ondura-Core/blob/main/docs/admin.md#network-requirements">Admin-Anleitung</a>.{{en}}Ondura keeps a copy of your mail and appointments on your computer. That's why it's fast and works offline. Passwords go into your system's keychain, not into some file. Ondura talks to your own mail, calendar and cloud services, and asks GitHub whether there's an update. When you add an account, it looks up the server settings for the domain of your address, with Thunderbird and Cloudflare too. Weather, grammar check and translation ask their services only once you use them. The full list is in the <a href="https://github.com/Ondura-Suite/Ondura-Core/blob/main/docs/admin.md#network-requirements">admin guide</a>.{{/}}</p>
         </div>
       </div>
     </section>
 
-    <section id="download" class="section section--ink">
+    <section id="download" class="section" data-tone="ondura">
       <div class="wrap download">
         <div class="download__head">
-          <img class="app-icon" src="{{base}}assets/brand/dark/ondura.svg" alt="" width="56" height="56">
+          {{icon:ondura 56}}
           <h2>{{de}}Herunterladen{{en}}Download{{/}}</h2>
           <p class="download__version" data-release-status>{{de}}Die aktuelle Version finden Sie auf der Release-Seite.{{en}}You'll find the current version on the releases page.{{/}}</p>
-          <ul class="downloads">
+          <ul class="downloads pane">
             <li>
               <span class="downloads__os">Windows 10 {{de}}und{{en}}and{{/}} 11 <small>{{de}}64-Bit{{en}}64-bit{{/}}</small></span>
               <span class="downloads__btns">
-                <a class="btn btn--light" href="https://apps.microsoft.com/detail/9nzhmbcz0v85">{{de}}Im Microsoft Store{{en}}Microsoft Store{{/}}</a>
-                <a class="btn btn--outline" data-asset="win" href="https://github.com/Ondura-Suite/Ondura-Core/releases/latest">{{de}}Setup{{en}}Setup{{/}}</a>
+                <a class="btn btn--soft" href="https://apps.microsoft.com/detail/9nzhmbcz0v85">{{de}}Im Microsoft Store{{en}}Microsoft Store{{/}}</a>
+                <a class="btn btn--ghost" data-asset="win" href="https://github.com/Ondura-Suite/Ondura-Core/releases/latest">{{de}}Setup{{en}}Setup{{/}}</a>
               </span>
             </li>
             <li>
               <span class="downloads__os">macOS 11 {{de}}oder neuer{{en}}or later{{/}} <small>{{de}}Apple Silicon und Intel{{en}}Apple silicon and Intel{{/}}</small></span>
-              <a class="btn btn--light" data-asset="mac" href="https://github.com/Ondura-Suite/Ondura-Core/releases/latest">{{de}}.dmg herunterladen{{en}}Download .dmg{{/}}</a>
+              <a class="btn btn--soft" data-asset="mac" href="https://github.com/Ondura-Suite/Ondura-Core/releases/latest">{{de}}.dmg herunterladen{{en}}Download .dmg{{/}}</a>
             </li>
             <li>
               <span class="downloads__os">Debian, Ubuntu, Linux Mint <small>.deb</small></span>
-              <a class="btn btn--light" data-asset="deb" href="https://github.com/Ondura-Suite/Ondura-Core/releases/latest">{{de}}.deb herunterladen{{en}}Download .deb{{/}}</a>
+              <a class="btn btn--soft" data-asset="deb" href="https://github.com/Ondura-Suite/Ondura-Core/releases/latest">{{de}}.deb herunterladen{{en}}Download .deb{{/}}</a>
             </li>
             <li>
               <span class="downloads__os">Fedora, openSUSE, RHEL <small>.rpm</small></span>
-              <a class="btn btn--light" data-asset="rpm" href="https://github.com/Ondura-Suite/Ondura-Core/releases/latest">{{de}}.rpm herunterladen{{en}}Download .rpm{{/}}</a>
+              <a class="btn btn--soft" data-asset="rpm" href="https://github.com/Ondura-Suite/Ondura-Core/releases/latest">{{de}}.rpm herunterladen{{en}}Download .rpm{{/}}</a>
             </li>
             <li>
               <span class="downloads__os">{{de}}Andere Linux-Distributionen{{en}}Other Linux distributions{{/}} <small>.AppImage</small></span>
-              <a class="btn btn--light" data-asset="appimage" href="https://github.com/Ondura-Suite/Ondura-Core/releases/latest">{{de}}AppImage herunterladen{{en}}Download AppImage{{/}}</a>
+              <a class="btn btn--soft" data-asset="appimage" href="https://github.com/Ondura-Suite/Ondura-Core/releases/latest">{{de}}AppImage herunterladen{{en}}Download AppImage{{/}}</a>
             </li>
           </ul>
-          <details class="first-run">
+          <details class="first-run pane">
             <summary>{{de}}Debian und Ubuntu: über das APT-Repository{{en}}Debian and Ubuntu: from the APT repository{{/}}</summary>
             <p>{{de}}So kommen neue Versionen mit <code>sudo apt upgrade</code>:{{en}}This way new versions arrive with <code>sudo apt upgrade</code>:{{/}}</p>
             <pre class="cmd"><code>sudo install -d /etc/apt/keyrings
@@ -373,7 +371,7 @@ echo "deb [signed-by=/etc/apt/keyrings/mirranet.gpg] https://apt.mirranet.de sta
     | sudo tee /etc/apt/sources.list.d/mirranet.list
 sudo apt update &amp;&amp; sudo apt install ondura</code></pre>
           </details>
-          <details class="first-run">
+          <details class="first-run pane">
             <summary>{{de}}Warnung beim ersten Start?{{en}}A warning on first start?{{/}}</summary>
             <p>{{de}}Ondura ist noch nicht mit einem kostenpflichtigen Zertifikat von Microsoft oder Apple signiert. Deshalb warnt Ihr System bei der ersten Installation vor einem unbekannten Herausgeber. Das passiert nur einmal, Updates laufen danach ohne Warnung.{{en}}Ondura isn't signed with a paid certificate from Microsoft or Apple yet, so your system warns about an unknown publisher the first time you install it. This only happens once; updates install without the warning.{{/}}</p>
             <dl>
@@ -396,10 +394,10 @@ sudo apt update &amp;&amp; sudo apt install ondura</code></pre>
       </div>
     </section>
 
-    <section id="get-started" class="section">
+    <section id="get-started" class="section" data-tone="calendar">
       <div class="wrap">
         <h2 class="section__title">{{de}}So legen Sie los{{en}}Getting started{{/}}</h2>
-        <ol class="steps">
+        <ol class="steps pane">
           <li>
             <h3>{{de}}Anmelden{{en}}Sign in{{/}}</h3>
             <p>{{de}}Haben Sie ein Ondura-Konto, melden Sie sich auf der Startseite mit Adresse und Passwort an, oder über den Browser, wenn Ihr Server Single Sign-on oder eine zweite Bestätigung nutzt. Die Anmeldung gilt für alle Apps.{{en}}If you have an Ondura account, sign in on the start page with your address and password, or through the browser if your server uses single sign-on or two-step sign-in. One sign-in counts for every app.{{/}}</p>
@@ -417,10 +415,10 @@ sudo apt update &amp;&amp; sudo apt install ondura</code></pre>
       </div>
     </section>
 
-    <section id="server" class="section section--mist">
+    <section id="server" class="section" data-tone="ondura">
       <div class="wrap split">
         <div class="split__head">
-          <img class="app-icon" src="{{base}}assets/brand/ondura.svg" alt="" width="56" height="56">
+          {{icon:ondura 56}}
           <p class="badge" data-server-badge>{{de}}Für Ihre eigene Domain{{en}}For your own domain{{/}}</p>
           <h2>Ondura Server</h2>
           <p>{{de}}Mail, Kalender, Dateien, Sites, Chat und Office im Browser für Ihre Firma, Ihren Verein oder Ihre Familie, alles in einem Programm mit einer Datenbank. Handys, Tablets und Ondura verbinden sich mit den Protokollen, die sie ohnehin schon können. Eingeben muss man nur E-Mail-Adresse und Passwort.{{en}}Mail, calendars, files, sites, chat and office in the browser for your company, club or family, all in one program with one database. Phones, tablets and Ondura connect with the protocols they already speak. All people need to enter is their e-mail address and password.{{/}}</p>
@@ -433,7 +431,7 @@ sudo apt update &amp;&amp; sudo apt install ondura</code></pre>
             </p>
             <details class="apt">
               <summary>{{de}}Oder über das APT-Repository{{en}}Or from the APT repository{{/}}</summary>
-              <pre class="cmd cmd--light"><code>sudo install -d /etc/apt/keyrings
+              <pre class="cmd"><code>sudo install -d /etc/apt/keyrings
 sudo curl -fsSL https://apt.mirranet.de/mirranet.gpg -o /etc/apt/keyrings/mirranet.gpg
 echo "deb [signed-by=/etc/apt/keyrings/mirranet.gpg] https://apt.mirranet.de stable main" \
     | sudo tee /etc/apt/sources.list.d/mirranet.list
@@ -442,7 +440,7 @@ sudo apt update &amp;&amp; sudo apt install ondura-server</code></pre>
           </div>
           <p class="more"><a href="https://github.com/Ondura-Suite/Ondura-Server/blob/main/docs/admin.md">{{de}}Installation Schritt für Schritt{{en}}Step-by-step installation{{/}}</a></p>
         </div>
-        <div class="split__body">
+        <div class="split__body pane">
           <div class="feature">
             <h3>{{de}}Mail, Kalender, Kontakte{{en}}Mail, calendars, contacts{{/}}</h3>
             <p>{{de}}Mail für beliebig viele Domains, mit DKIM, SPF und DMARC, Verteilerlisten und Gruppen mit eigenem Postfach. Der Spamfilter ist eingebaut und lernt mit: Was jemand in den Junk-Ordner schiebt, erkennt er beim nächsten Mal. Dazu kommen sichere und blockierte Absender für jedes Postfach und eine Quarantäne. Kalender mit Serienterminen, Einladungen und Räumen, dazu Kontakte, Aufgaben, Notizen und ein Adressbuch mit allen Kollegen. Buchungsseiten und Formulare laufen ebenfalls auf dem Server.{{en}}Mail for any number of domains, with DKIM, SPF and DMARC, distribution lists and groups with their own mailbox. The spam filter is built in and keeps learning: whatever someone moves to Junk Email, it recognises next time. Each mailbox also has safe and blocked senders, and there's a quarantine. Calendars with recurring events, invitations and rooms, plus contacts, tasks, notes and an address book of all colleagues. Booking pages and forms run on the server too.{{/}}</p>

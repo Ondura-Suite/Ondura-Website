@@ -20,6 +20,10 @@ Which language a visitor gets:
 
 All pages carry `hreflang` alternates for search engines.
 
+## Design
+
+The pages follow the look of the apps: panes of frosted glass (`.pane`) on a ground with soft glows, light or dark as the visitor's system is set. Each section names its colour with `data-tone`; the three tones behind every name are at the top of `site.css`, copied from `apps/ondura/src/shell/tones.ts` in Ondura-Core.
+
 ## How it stays in sync
 
 Screenshots, app icons and release information are **not** stored in this repository. They come from [Ondura-Core](https://github.com/Ondura-Suite/Ondura-Core) every time the site is deployed:
@@ -29,7 +33,8 @@ Screenshots, app icons and release information are **not** stored in this reposi
 | Screenshots | `docs/screenshots/*.png` | `site/assets/screens/` |
 | App icons | `apps/ondura/public/{ondura,mail,text,sheets,slides,pdf,notes,planner,diagram,forms,meet,sites,drive}.svg` | `site/assets/brand/` |
 | Dark app icons | the same names in `apps/ondura/public/dark/` | `site/assets/brand/dark/` |
-| Logo with the name | `apps/ondura/branding/wordmark.svg` | `site/assets/brand/` |
+| Calendar icon | `apps/ondura/public/symbols/calendar.svg`, `symbols/dark/calendar.svg` | `site/assets/brand/`, `site/assets/brand/dark/` |
+| Logo with the name | `apps/ondura/branding/wordmark.svg`, `wordmark-dark.svg` | `site/assets/brand/`, `site/assets/brand/dark/` |
 | Latest release (version, date, download links) | GitHub Releases API | `site/release.json` |
 | Ondura Server screenshots | `docs/screenshots/*.png` in [Ondura-Server](https://github.com/Ondura-Suite/Ondura-Server) | `site/assets/screens/server/` |
 | Latest Ondura Server release (package links) | Releases of Ondura-Server | `site/release-server.json` |
@@ -85,7 +90,7 @@ python3 -m http.server -d site 8080
 src/
   pages/              index, legal (Impressum), privacy (Datenschutz) – both languages
   partials/           head (language detection), header (with DE/EN switch), footer
-  static/             copied as-is: CSS, JS, fonts (Instrument Sans, SIL OFL 1.1), 404, CNAME
+  static/             copied as-is: CSS, JS, fonts (Figtree, SIL OFL 1.1), 404, CNAME
 scripts/
   build.py            renders src/ into site/ (en at /, de at /de/)
   sync-core.sh        adds screenshots, icons and release.json from Ondura-Core
